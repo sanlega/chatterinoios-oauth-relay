@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OAuth Relay</title></head>
+<body style="font-family:system-ui;padding:24px">
+  <h2>Conectando con la app…</h2>
+  <p>Si no se abre automáticamente, vuelve a la app.</p>
+  <script>
+    const q = window.location.search || "";
+    const h = window.location.hash || "";
+    const target = `chatterinoios://auth${q}${h}`;
+    window.location.replace(target);
+    setTimeout(() => {
+      document.body.insertAdjacentHTML('beforeend', `<p><a href="${target}">Abrir app manualmente</a></p>`);
+    }, 1200);
+  </script>
+</body>
+</html>
